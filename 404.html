@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>正在前往目標頁面...</title>
+
+  <!-- ▼ 1. 請將 Cloudflare Web Analytics 給你的 <script> 貼在下方 ▼ -->
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "70484f36670d46baadf757a314ed5e18"}'></script><!-- End Cloudflare Web Analytics -->
+  <!-- ▲ 貼在上方 ▲ -->
+
+  <script>
+    // 2. 短網址對照表（key 請一律寫小寫，系統會自動把網址轉小寫比對）
+    // 這樣無論對方輸入 /TFY 或 /tfy 都能正常跳轉
+    const routes = {
+      "tfy": "https://line.me/ti/g2/aYpWYebm5hY1Ewu77O8toA",
+      "fb": "https://facebook.com",
+      "form": "https://google.com"
+    };
+
+    // 3. 抓取網址路徑（自動去除結尾斜線並轉小寫）
+    const pathSegments = window.location.pathname.split('/').filter(Boolean);
+    const slug = pathSegments.length > 0 ? pathSegments[0].toLowerCase() : "";
+
+    // 4. 執行轉址（延遲 250 毫秒，確保 Cloudflare 統計訊號順利送出）
+    if (routes[slug]) {
+      setTimeout(function() {
+        window.location.replace(routes[slug]);
+      }, 250);
+    } else {
+      window.onload = function() {
+        document.body.innerHTML = "<p>找不到此短網址，請確認連結是否正確。</p>";
+      };
+    }
+  </script>
+</head>
+<body>
+  <p>正在為您安全跳轉，請稍候...</p>
+</body>
+</html>
